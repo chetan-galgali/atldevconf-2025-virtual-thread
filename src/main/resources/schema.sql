@@ -1,14 +1,14 @@
--- Create Posts table
+-- Create Posts table with auto-increment ID
 CREATE TABLE IF NOT EXISTS posts (
-    id INTEGER PRIMARY KEY,
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
     user_id INTEGER NOT NULL,
     title VARCHAR(255) NOT NULL,
     body TEXT NOT NULL
 );
 
--- Create Comments table with foreign key relationship to Posts
+-- Create Comments table with auto-increment ID and foreign key relationship to Posts
 CREATE TABLE IF NOT EXISTS comments (
-    id INTEGER PRIMARY KEY,
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
     post_id INTEGER NOT NULL,
     name VARCHAR(255) NOT NULL,
     email VARCHAR(100) NOT NULL,

@@ -19,7 +19,7 @@ class SampleRestAPI {
 		this.dataService = dataService;
 	}
 	
-	@RequestMapping("/hello")
+	@RequestMapping("/fetch-and-store-all")
 	public List<PostWComments> hello() {
 		log.info(Thread.currentThread().toString());
 		return dataService.fetchAndStoreAllData();

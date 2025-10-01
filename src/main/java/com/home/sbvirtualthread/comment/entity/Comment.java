@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Comment {
     @Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     
     @Column(name = "post_id", nullable = false)
