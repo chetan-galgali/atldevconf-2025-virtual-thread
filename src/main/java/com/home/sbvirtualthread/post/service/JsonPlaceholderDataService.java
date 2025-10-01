@@ -30,6 +30,8 @@ public class JsonPlaceholderDataService {
 	public JsonPlaceholderDataService(RestClient.Builder clientBuilder,
 			PostService postService,
 			CommentService commentService) {
+		// Use the pre-configured RestClient.Builder from HttpClientConfig
+		// This already has HTTP/1.1 configuration to avoid concurrent streams issues
 		this.restClient = clientBuilder
 				.baseUrl("https://jsonplaceholder.typicode.com/")
 				.build();
