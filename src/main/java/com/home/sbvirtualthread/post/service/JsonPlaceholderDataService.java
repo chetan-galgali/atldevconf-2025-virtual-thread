@@ -39,12 +39,11 @@ public class JsonPlaceholderDataService {
 
 	/**
 	 * Fetch all posts and comments from external API and store in database
+	 * This method is safe for concurrent calls - it only adds data, doesn't delete
 	 */
 	public List<PostWComments> fetchAndStoreAllData() {
-		// Clear existing data from database
-		commentService.deleteAllComments();
-		postService.deleteAllPosts();
-
+		log.info("Starting data fetch and store operation on thread: {}", Thread.currentThread());
+		
 		// Step 1: Fetch all data from web service using DTOs
 		List<PostWCommentsDto> postWCommentsDtoList = fetchAllDataFromWebService();
 
@@ -58,8 +57,29 @@ public class JsonPlaceholderDataService {
 				.map(this::savePostWithComments)
 				.toList();
 
-		log.info(Thread.currentThread().toString());
+		log.info("Completed data fetch and store operation on thread: {}", Thread.currentThread());
 		return result;
+	}
+	
+	/**
+	 * Clear all existing data from database
+	 * Separate method for admin/maintenance operations
+	 */
+	public void clearAllData() {
+		log.info("Clearing all data from database");
+		commentService.deleteAllComments();
+		postService.deleteAllPosts();
+		log.info("All data cleared from database");
+	}
+	
+	/**
+	 * Refresh all data: clear existing and fetch new
+	 * Use this sparingly, preferably only during application startup or admin operations
+	 */
+	public List<PostWComments> refreshAllData() {
+		log.info("Starting full data refresh operation");
+		clearAllData();
+		return fetchAndStoreAllData();
 	}
 
 	/**
