@@ -4,6 +4,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.support.RestClientAdapter;
+import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -33,23 +35,15 @@ public class HttpClientConfig {
     }
 
     /**
-     * Alternative configuration if you want to use HTTP/2 with connection limiting
-     * Uncomment this and comment out the above method if you prefer HTTP/2
+     * Create JsonPlaceholder HTTP Exchange client using the configured RestClient
      */
-    /*
     @Bean
-    public RestClient.Builder restClientBuilderHttp2() {
-        HttpClient httpClient = HttpClient.newBuilder()
-                .version(HttpClient.Version.HTTP_2) // Use HTTP/2
-                .connectTimeout(Duration.ofSeconds(30))
-                .executor(Executors.newVirtualThreadPerTaskExecutor())
-                .build();
-
-        JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
-        requestFactory.setReadTimeout(Duration.ofSeconds(60));
-
-        return RestClient.builder()
-                .requestFactory(requestFactory);
+    public JsonPlaceholderClient jsonPlaceholderClient() {
+		RestClient restClient = RestClient.create("https://jsonplaceholder.typicode.com");
+        
+        RestClientAdapter adapter = RestClientAdapter.create(restClient);
+        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
+        
+        return factory.createClient(JsonPlaceholderClient.class);
     }
-    */
 }
